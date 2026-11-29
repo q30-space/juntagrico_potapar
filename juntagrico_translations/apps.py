@@ -7,6 +7,7 @@ class JuntagricoTranslationConfig(AppConfig):
 
     def ready(self):
         from . import patches  # noqa: F401
+        from . import signals  # noqa: F401
         from django.contrib import admin
         from juntagrico import entity
         from juntagrico_translations import translation

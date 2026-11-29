@@ -13,5 +13,5 @@ urlpatterns = [
     path('',include('juntagrico_billing.urls')),
     path('', include('juntagrico_webdav.urls')),
     path('jcr/', include('juntagrico_contribution.urls')),
-    path('i18n/', include('django.conf.urls.i18n')),
+    path('i18n/', include('juntagrico_translations.urls')),
 ]
