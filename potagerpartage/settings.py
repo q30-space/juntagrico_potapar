@@ -114,6 +114,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'juntagrico_translations.middleware.MemberLanguagePreferenceMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'impersonate.middleware.ImpersonateMiddleware',
     'django.contrib.sites.middleware.CurrentSiteMiddleware'
@@ -215,13 +216,18 @@ DJRICHTEXTFIELD_CONFIG = defaults.richtextfield_config(LANGUAGE_CODE)
 # juntagrico Settings
 
 VOCABULARY = {
-    'subscription': _('Ernteanteil'),
-    'subscription_pl': _('Ernteanteile'),
-    'co_member': _('Co-Mitglied'),
-    'co_member_pl': _('Co-Mitglieder'),
-    'depot': _('Abholort'),
-    'depot_pl': _('Abholorte'),
-    'package': _('Erntekorb'),
+    'de': defaults.german(
+        subscription=('Ernteanteil', 'Ernteanteile', 'm'),
+        co_member=('Co-Mitglied', 'Co-Mitglieder', 'n'),
+        depot=('Abholort', 'Abholorte', 'm'),
+        package='Erntekorb',
+    ),
+    'fr': defaults.french(
+        subscription=('part de récolte', 'parts de récolte', 'f'),
+        co_member=('co-membre', 'co-membres', 'm'),
+        depot=('lieu de récupération', 'lieux de récupération', 'm'),
+        package='panier de récolte',
+    ),
 }
 
 ORGANISATION_NAME = "potager partagé - Spärs divers"
